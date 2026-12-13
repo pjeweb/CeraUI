@@ -106,6 +106,12 @@ test.each(["replacement", "same engine", "armed and idle"] as const)(
 							case "list-devices":
 								result = { devices: [] };
 								break;
+							case "list-switch-targets":
+								result = {
+									...(current.streaming && { session_id: "cs-1" }),
+									switch_targets: [],
+								};
+								break;
 							case "start":
 								mutations.push("start");
 								current.streaming = true;

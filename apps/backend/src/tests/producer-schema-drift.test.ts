@@ -72,6 +72,8 @@ type SchemaManifest = Readonly<Record<string, readonly string[]>>;
 const CERASTREAM_FIELDS: SchemaManifest = {
 	prepareStartResultSchema: ["attempt_id"],
 	listSwitchTargetsResultSchema: [
+		"session_id",
+		"active_input",
 		"switch_targets.input_id",
 		"switch_targets.kind",
 	],
