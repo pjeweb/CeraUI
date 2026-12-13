@@ -1541,6 +1541,18 @@ export class CerastreamBackend implements StreamingBackend {
 			schedule: this.deps.scheduleTimeout,
 			cancel: this.deps.cancelTimeout,
 			warn: (message, meta) => this.deps.logger.warn(message, meta),
+			showsNoSession: async (client) => {
+				try {
+					const session = await client.listSwitchTargets();
+					return (
+						session.session_id === undefined &&
+						session.active_input === undefined &&
+						session.switch_targets.length === 0
+					);
+				} catch {
+					return false;
+				}
+			},
 		};
 	}
 
